@@ -253,9 +253,11 @@ wpcli rewrite structure '/%postname%/'                >>"$LOKI" 2>&1
 
 # Poistetaan turhat esimerkkilisäosat.
 wpcli plugin delete hello akismet >>"$LOKI" 2>&1 || true
-# Teemojen ja lisäosien suomennokset
-wpcli language theme update --all  >>"$LOKI" 2>&1 || true
-wpcli language plugin update --all >>"$LOKI" 2>&1 || true
+# Teemojen ja lisäosien suomennokset (install asentaa, update päivittää)
+wpcli language theme install --all fi  >>"$LOKI" 2>&1 || true
+wpcli language plugin install --all fi >>"$LOKI" 2>&1 || true
+wpcli language theme update --all      >>"$LOKI" 2>&1 || true
+wpcli language plugin update --all     >>"$LOKI" 2>&1 || true
 
 # .htaccess selkeitä osoitteita varten (WP-CLI ei osaa kirjoittaa sitä itse).
 cat >"$WP_HAKEMISTO/.htaccess" <<'HTACCESS'
