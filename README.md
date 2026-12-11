@@ -134,7 +134,9 @@ Tuetut järjestelmät: Debian 12–13 ja Ubuntu 22.04 tai uudempi.
 | Mac M -suorittimella asennus ei käynnisty | Lataa **arm64**-levykuva, ei amd64. |
 | `sudo: command not found` tai *ei ole sudoers-tiedostossa* | Annoit asennuksessa root-salasanan. Kirjaudu rootina (`su -`) ja aja `apt install sudo && usermod -aG sudo omatunnus`. Kirjaudu ulos ja takaisin. |
 | `ssh: connect to host localhost port 2222: Connection refused` | Tarkista porttiohjaus ja että SSH-palvelin on asennettu (`sudo apt install openssh-server`). |
-| Selain ei avaa osoitetta `localhost:8080` | Tarkista porttiohjaus 8080 → 80. Jos portti 8080 on varattu, käytä esim. 8081 ja anna skriptille osoitteeksi `http://localhost:8081`. |
+| Selaimessa näkyy väärä sivu (esim. *Welcome to nginx!*) tai `localhost:8080` ei aukea | Jokin muu oman koneen ohjelma käyttää porttia 8080. Vaihda VirtualBoxissa isäntäportiksi esim. **8082** (älä käytä 8081:tä, se on varattu osan 7 tuotantokoneelle). Jos WordPress on jo asennettu, vaihda osoite virtuaalikoneessa: `sudo -u www-data wp --path=/var/www/wordpress search-replace 'http://localhost:8080' 'http://localhost:8082' --skip-columns=guid`. Käytä sen jälkeen osoitetta `localhost:8082` kaikissa tehtävissä. |
+| Sivu ei aukea, vaikka portti on vapaa | Tarkista porttiohjauksen **vieraan portti**: sen pitää olla **80** (http) ja 22 (ssh). Kirjoitusvirhe, esim. 50, estää yhteyden. |
+| Selain ohjaa sinut osoitteeseen `localhost:8080`, vaikka käytät toista porttia | WordPress muistaa asennuksessa annetun osoitteen. Vaihda se yllä olevalla `search-replace`-komennolla. |
 | Skripti keskeytyy | Katso loki: `sudo tail -50 /var/log/asenna-wordpress.log`. Palaa tilannevedokseen `puhdas-asennus` ja yritä uudelleen. |
 
 ## Huomio
